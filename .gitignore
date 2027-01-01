@@ -1,0 +1,20 @@
+# Local tool/agent config
+GEMINI.md
+
+# Private project context docs (excluded from repo)
+Docs/Konteks-ZK-Sans.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporary / backup / build cache
+*.bak
+*.tmp
+*.swp
+*~
+__pycache__/
+*.pyc
