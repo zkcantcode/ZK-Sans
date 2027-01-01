@@ -3,9 +3,9 @@ FontName: ZKSans-Medium
 FullName: ZK Sans Medium
 FamilyName: ZK Sans
 Weight: Medium
-Copyright: Copyright (c) 2026 ZK. All rights reserved.
+Copyright: Copyright (c) 2026-2027, The ZK Sans Project Authors (https://github.com/zkcantcode/ZK-Sans). Portions derived from Inter, Copyright (c) 2016-2020 The Inter Project Authors (https://github.com/rsms/inter).
 UComments: "2027-1-1: Created with FontForge (http://fontforge.org)"
-Version: 1.002
+Version: 1.003
 ItalicAngle: 0
 UnderlinePosition: -100
 UnderlineWidth: 65
