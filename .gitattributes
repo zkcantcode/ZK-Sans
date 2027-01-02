@@ -9,3 +9,6 @@
 *.ttf binary
 *.otf binary
 *.woff2 binary
+
+# Keep editable glyph sources out of release archives.
+medium/sources export-ignore
