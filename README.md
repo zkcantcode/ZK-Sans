@@ -4,10 +4,10 @@
 
 **A clean, geometric sans-serif typeface with open apertures and subtly softened corners.**
 
-[![Latest Release](https://img.shields.io/github/v/release/zkcantcode/ZK-Sans?include_prereleases&label=release&color=111111)](https://github.com/zkcantcode/ZK-Sans/releases)
+[![Latest Release](https://img.shields.io/github/v/release/zkcantcode/ZK-Sans?include_prereleases&label=release&color=25A36F)](https://github.com/zkcantcode/ZK-Sans/releases)
 [![License: OFL-1.1](https://img.shields.io/badge/license-OFL--1.1-111111)](OFL.txt)
-![Glyphs](https://img.shields.io/badge/characters-205-111111)
-![Formats](https://img.shields.io/badge/formats-TTF%20%7C%20OTF%20%7C%20WOFF2-111111)
+![Glyphs](https://img.shields.io/badge/characters-205-663399)
+![Formats](https://img.shields.io/badge/formats-TTF%20%7C%20OTF%20%7C%20WOFF2-4169E1)
 
 [Download](#download) · [Installation](#installation) · [Web Usage](#web-usage) · [Character Set](#character-set) · [Roadmap](#roadmap) · [License](#license)
 
