@@ -32,7 +32,7 @@ ZK Sans is a geometric sans-serif typeface designed for interfaces, branding, an
 | Style | Weight | PostScript Name | Version | Status |
 | --- | :---: | --- | :---: | --- |
 | Regular | 400 | `ZKSans-Regular` | — | 🗓️ Planned |
-| **Medium** | **500** | `ZKSans-Medium` | **1.003** | ✅ Released |
+| **Medium** | **500** | `ZKSans-Medium` | **1.004** | ✅ Released |
 | Bold | 700 | `ZKSans-Bold` | — | 🗓️ Planned |
 
 ## Download
@@ -41,9 +41,9 @@ Get the latest font files from the **[Releases page](https://github.com/zkcantco
 
 | Format | File | Recommended Use |
 | --- | --- | --- |
-| **OTF** | `ZK Sans Medium.otf` | Desktop design apps (Figma, Adobe, Affinity) |
-| **TTF** | `ZK Sans Medium.ttf` | General desktop use, Office apps, games, embedded |
-| **WOFF2** | `ZK Sans Medium.woff2` | Websites and web apps (`@font-face`) |
+| **OTF** | `ZKSans-Medium.otf` | Desktop design apps (Figma, Adobe, Affinity) |
+| **TTF** | `ZKSans-Medium.ttf` | General desktop use, Office apps, games, embedded |
+| **WOFF2** | `ZKSans-Medium.woff2` | Websites and web apps (`@font-face`) |
 
 > [!TIP]
 > Install **either** the OTF or the TTF on your system — not both — to avoid duplicate font entries.
@@ -53,7 +53,7 @@ Get the latest font files from the **[Releases page](https://github.com/zkcantco
 <details>
 <summary><strong>Windows</strong></summary>
 
-1. Download `ZK Sans Medium.otf` (or `.ttf`).
+1. Download `ZKSans-Medium.otf` (or `.ttf`).
 2. Right-click the file and choose **Install** (or **Install for all users**).
 3. Restart any open applications to see the font.
 
@@ -62,7 +62,7 @@ Get the latest font files from the **[Releases page](https://github.com/zkcantco
 <details>
 <summary><strong>macOS</strong></summary>
 
-1. Download `ZK Sans Medium.otf` (or `.ttf`).
+1. Download `ZKSans-Medium.otf` (or `.ttf`).
 2. Double-click the file to open **Font Book**.
 3. Click **Install Font**.
 
@@ -73,7 +73,7 @@ Get the latest font files from the **[Releases page](https://github.com/zkcantco
 
 ```bash
 mkdir -p ~/.local/share/fonts
-cp "ZK Sans Medium.otf" ~/.local/share/fonts/
+cp "ZKSans-Medium.otf" ~/.local/share/fonts/
 fc-cache -f -v
 ```
 
@@ -86,8 +86,8 @@ Self-host the WOFF2 file alongside your site assets:
 ```css
 @font-face {
   font-family: "ZK Sans";
-  src: url("/fonts/ZK%20Sans%20Medium.woff2") format("woff2"),
-       url("/fonts/ZK%20Sans%20Medium.ttf") format("truetype");
+  src: url("/fonts/ZKSans-Medium.woff2") format("woff2"),
+       url("/fonts/ZKSans-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -100,11 +100,11 @@ body {
 ```
 
 > [!NOTE]
-> The WOFF2 file is roughly **55% smaller** than the TTF (≈15.6 KB vs. ≈35.1 KB), making it the preferred format for the web.
+> The WOFF2 file is roughly **56% smaller** than the TTF (≈15.5 KiB vs. ≈35.5 KiB), making it the preferred format for the web.
 
 ## Character Set
 
-ZK Sans Medium 1.003 covers **205 Unicode characters** (203 drawn glyphs plus `U+0020` space and `U+00A0` no-break space).
+ZK Sans Medium 1.004 covers **205 Unicode characters** (203 drawn glyphs plus `U+0020` space and `U+00A0` no-break space).
 
 | Block | Count | Highlights |
 | --- | :---: | --- |
@@ -125,8 +125,8 @@ ZK Sans Medium 1.003 covers **205 Unicode characters** (203 drawn glyphs plus `U
 | Metric | Value |
 | --- | ---: |
 | Units per em | 1000 |
-| Ascender / Descender | 780 / −220 |
-| Line gap | 200 |
+| Ascender / Descender | 960 / −240 |
+| Line gap | 0 |
 | Cap height | 727 |
 | x-height | 531 |
 | Win ascent / descent | 968 / 242 |
@@ -136,9 +136,9 @@ ZK Sans Medium 1.003 covers **205 Unicode characters** (203 drawn glyphs plus `U
 ```text
 ZK-Sans/
 ├── Medium/
-│   ├── ZK Sans Medium.otf      # OpenType (CFF) — compiled
-│   ├── ZK Sans Medium.ttf      # TrueType — compiled
-│   ├── ZK Sans Medium.woff2    # Web font — compressed
+│   ├── ZKSans-Medium.otf      # OpenType (CFF) — compiled
+│   ├── ZKSans-Medium.ttf      # TrueType — compiled
+│   ├── ZKSans-Medium.woff2    # Web font — compressed
 │   ├── ZK Sans Medium.sfd      # FontForge source
 │   └── U+XXXX_name.svg         # 203 per-glyph vector sources
 ├── Regular/                    # Reserved for the Regular style
@@ -154,11 +154,12 @@ Each SVG file is named by its Unicode code point and glyph name (e.g. `U+0041_A.
 The master source is the FontForge file `ZK Sans Medium.sfd`.
 
 1. Open the `.sfd` file in [FontForge](https://fontforge.org/) and use **File → Generate Fonts…** to export `.otf` and `.ttf`.
-2. Generate the WOFF2 web font with [fontTools](https://github.com/fonttools/fonttools):
+2. For version 1.004, set the OS/2 typo and hhea ascender to 960, descender to −240 and line gap to 0 in both exports. Enable USE_TYPO_METRICS in OS/2 (bit 7 of fsSelection). The SFD contains the earlier metrics.
+3. Generate the WOFF2 web font with [fontTools](https://github.com/fonttools/fonttools):
 
    ```bash
    pip install fonttools brotli
-   python -m fontTools.ttLib.woff2 compress -o "Medium/ZK Sans Medium.woff2" "Medium/ZK Sans Medium.ttf"
+   python -m fontTools.ttLib.woff2 compress -o "Medium/ZKSans-Medium.woff2" "Medium/ZKSans-Medium.ttf"
    ```
 
 ## Roadmap
