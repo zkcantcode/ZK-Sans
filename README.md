@@ -37,13 +37,13 @@ ZK Sans is a geometric sans-serif typeface designed for interfaces, branding, an
 
 ## Download
 
-Download a font directly from the [Medium folder](Medium/) using the links below, or browse [GitHub Releases](https://github.com/zkcantcode/ZK-Sans/releases).
+Download a font directly from the [Medium folder](medium/) using the links below, or browse [GitHub Releases](https://github.com/zkcantcode/ZK-Sans/releases).
 
 | Format | File | Recommended Use |
 | --- | --- | --- |
-| **OTF** | [ZKSans-Medium.otf](Medium/ZKSans-Medium.otf) | Desktop design apps (Figma, Adobe, Affinity) |
-| **TTF** | [ZKSans-Medium.ttf](Medium/ZKSans-Medium.ttf) | General desktop use, Office apps, games, embedded |
-| **WOFF2** | [ZKSans-Medium.woff2](Medium/ZKSans-Medium.woff2) | Websites and web apps (`@font-face`) |
+| **OTF** | [ZKSans-Medium.otf](medium/ZKSans-Medium.otf) | Desktop design apps (Figma, Adobe, Affinity) |
+| **TTF** | [ZKSans-Medium.ttf](medium/ZKSans-Medium.ttf) | General desktop use, Office apps, games, embedded |
+| **WOFF2** | [ZKSans-Medium.woff2](medium/ZKSans-Medium.woff2) | Websites and web apps (`@font-face`) |
 
 > [!TIP]
 > Install **either** the OTF or the TTF on your system — not both — to avoid duplicate font entries.
@@ -135,32 +135,32 @@ ZK Sans Medium 1.004 covers **205 Unicode characters** (203 drawn glyphs plus `U
 
 ```text
 ZK-Sans/
-├── Medium/
+├── medium/
 │   ├── ZKSans-Medium.otf      # OpenType (CFF) — compiled
 │   ├── ZKSans-Medium.ttf      # TrueType — compiled
 │   ├── ZKSans-Medium.woff2    # Web font — compressed
-│   └── Sources/
+│   └── sources/
 │       ├── ZK Sans Medium.sfd  # FontForge source
-│       └── SVG/                # 203 individual glyphs
-├── Regular/                    # Reserved for the Regular style
-├── Bold/                       # Reserved for the Bold style
+│       └── svg/                # 203 individual glyphs
+├── regular/                    # Reserved for the Regular style
+├── bold/                       # Reserved for the Bold style
 ├── OFL.txt                     # SIL Open Font License 1.1
 └── README.md
 ```
 
-The [SVG folder](Medium/Sources/SVG/) contains one file per drawn glyph. Each filename includes its Unicode code point and glyph name, such as `U+0041_A.svg` for A and `U+20AC_Euro.svg` for €.
+The [SVG folder](medium/sources/svg/) contains one file per drawn glyph. Each filename includes its Unicode code point and glyph name, such as `U+0041_A.svg` for A and `U+20AC_Euro.svg` for €.
 
 ## Building from Source
 
-The master source is the [FontForge file](Medium/Sources/ZK%20Sans%20Medium.sfd).
+The master source is the [FontForge file](medium/sources/ZK%20Sans%20Medium.sfd).
 
-1. Open the `.sfd` file in [FontForge](https://fontforge.org/) and use **File → Generate Fonts…** to export `ZKSans-Medium.otf` and `ZKSans-Medium.ttf` into `Medium/`.
+1. Open the `.sfd` file in [FontForge](https://fontforge.org/) and use **File → Generate Fonts…** to export `ZKSans-Medium.otf` and `ZKSans-Medium.ttf` into `medium/`.
 2. For version 1.004, set the OS/2 typo and hhea ascender to 960, descender to −240 and line gap to 0 in both exports. Enable USE_TYPO_METRICS in OS/2 (bit 7 of fsSelection). The SFD contains the earlier metrics.
 3. Generate the WOFF2 web font with [fontTools](https://github.com/fonttools/fonttools):
 
    ```bash
    pip install fonttools brotli
-   python -m fontTools.ttLib.woff2 compress -o "Medium/ZKSans-Medium.woff2" "Medium/ZKSans-Medium.ttf"
+   python -m fontTools.ttLib.woff2 compress -o "medium/ZKSans-Medium.woff2" "medium/ZKSans-Medium.ttf"
    ```
 
 ## Roadmap
